@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <title>Concerning times for Santa</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="vendor/reveal/reset.css" />
+    <link rel="stylesheet" href="vendor/reveal/reveal.css" />
+    <link rel="stylesheet" href="theme/oxford-festive.css" />
+    <style>
+      .reveal .controls { color: #002147; }
+      body:has(.reveal .slides > section.present.dark) .reveal .controls { color: #fff; }
+      body:has(.reveal .slides > section.present.dark).reveal-viewport { background: #002147; }
+      /* Oxford blue with a light ring: visible on white borders, white slides and navy ones. */
+      #fs {
+        position: fixed; top: 10px; left: 10px; z-index: 40; width: 44px; height: 44px;
+        padding: 9px; border: 0; border-radius: 8px; cursor: pointer;
+        background: #002147; color: #fff;
+        box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.7), 0 1px 4px rgba(0, 0, 0, 0.3);
+        opacity: 0; transition: opacity 0.3s; display: none;
+      }
+      body:has(.reveal .slides > section:first-child.present) #fs { display: block; }
+      #fs svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor;
+        stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      body.pointer-active #fs, #fs:focus-visible { opacity: 1; }
+      #fs:focus-visible { outline: 3px solid #6e8db5; outline-offset: 2px; }
+      #fs-note {
+        position: fixed; top: 62px; left: 10px; z-index: 40; max-width: 360px; margin: 0;
+        padding: 10px 14px; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 8px;
+        background: #002147; color: #fff;
+        font: 15px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <button id="fs" type="button" aria-label="Full screen" title="Full screen (f)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /></svg>
+    </button>
+    <p id="fs-note" role="status" hidden></p>
+    <!-- A holly sprig, reused in the footer and on the closing slide. -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="holly" viewBox="0 0 68 52">
+        <path
+          d="M34 30 C26 18 14 14 2 18 C8 22 6 28 10 32 C14 30 18 34 18 40 C24 36 30 36 34 30 Z"
+          fill="#20804c"
+        />
+        <path
+          d="M34 30 C42 18 54 14 66 18 C60 22 62 28 58 32 C54 30 50 34 50 40 C44 36 38 36 34 30 Z"
+          fill="#2a9a5c"
+        />
+        <circle cx="29" cy="30" r="6" fill="#be3737" />
+        <circle cx="39" cy="30" r="6" fill="#be3737" />
+        <circle cx="34" cy="22" r="6" fill="#d24a4a" />
+      </symbol>
+    </svg>
+
+    <template id="footer-template">
+      <div class="deck-footer">
+        <img class="maths-logo" src="assets/logos/mathematics-logo.png" alt="Mathematical Institute" />
+        <div class="short-title">
+          <svg class="holly"><use href="#holly" /></svg>
+          <span>Concerning times for Santa</span>
+        </div>
+        <div class="right"><span>December 2026</span><span class="page-number"></span></div>
+      </div>
+    </template>
+
+    <div class="reveal">
+      <div class="slides">
+        <!-- 1. Title ---------------------------------------------------------------- -->
+        <section class="dark">
+          <canvas class="snow"></canvas>
+          <div class="title-block">
+            <h1>Concerning times for Santa</h1>
+            <div class="author">William S Hart</div>
+            <div class="institute">
+              Infectious Disease Modelling group, Mathematical Institute,<br />University of Oxford
+            </div>
+            <div class="date">Christmas workshop, December 2026</div>
+          </div>
+        </section>
+
+        <!-- 2. climepi in one slide ------------------------------------------------------ -->
+        <section>
+          <h2 class="frame-title">climepi combines climate projections with suitability models</h2>
+          <div class="body">
+            <div class="row center">
+              <div style="flex: 0 0 52%">
+                <ul>
+                  <li>Developed to project climate suitability for vector-borne disease transmission.</li>
+                  <li>Uses climate projections such as the CESM2 large ensemble (LENS2).</li>
+                  <li>Accounts for internal climate variability (ICV), even from a single realization.</li>
+                  <li><strong>Today:</strong> a new model, temperature suitability for reindeer.</li>
+                </ul>
+              </div>
+              <figure style="flex: 1">
+                <img src="assets/figures/reindeer_model.png" alt="Reindeer suitability against temperature" style="height: 600px" />
+                <div class="caption">Made up for this talk: peaks at −12 °C, zero below −50 °C and above +12 °C.</div>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. climepi demo video -------------------------------------------------------- -->
+        <section>
+          <h2 class="frame-title">climepi projects fewer days suitable for Santa's reindeer</h2>
+          <div class="body column">
+            <div class="fill">
+              <video class="demo" data-autoplay muted playsinline preload="auto" src="videos/climepi.mp4" poster="videos/climepi.jpg"></video>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. The farm problem ---------------------------------------------------------- -->
+        <section>
+          <h2 class="frame-title">Root rot is spreading through Santa's Christmas tree farm</h2>
+          <div class="body column">
+            <div class="row" style="height: auto; gap: 40px">
+              <figure style="flex: 0 0 60%">
+                <img src="assets/figures/overhead.jpg" alt="Overhead survey of the Christmas tree farm" />
+                <div class="caption">Overhead survey from before the outbreak, 10 cm per pixel.</div>
+              </figure>
+              <figure style="flex: 1">
+                <img src="assets/figures/drone_1.jpg" alt="Drone close-up, flown high, with many browning trees" style="height: 330px; margin-bottom: 16px" />
+                <img src="assets/figures/drone_2.jpg" alt="Drone close-up, flown low, with a few browning trees" style="height: 330px" />
+                <div class="caption">Drone close-ups today, flown at different heights (0.4 to 0.7 cm per pixel).</div>
+              </figure>
+            </div>
+            <p style="margin-top: 26px"><strong>Question:</strong> where on the farm was each close-up taken?</p>
+          </div>
+        </section>
+
+        <!-- 5. WCMBot demo video --------------------------------------------------------- -->
+        <section>
+          <h2 class="frame-title">WCMBot places each close-up on the overhead map</h2>
+          <div class="body column">
+            <div class="fill">
+              <video class="demo" data-autoplay muted playsinline preload="auto" src="videos/wcmbot.mp4" poster="videos/wcmbot.jpg"></video>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Result map ---------------------------------------------------------------- -->
+        <section>
+          <h2 class="frame-title">The main outbreak is spreading downhill</h2>
+          <div class="body">
+            <div class="row">
+              <figure style="flex: 0 0 63%; height: 100%">
+                <img src="assets/figures/farm_result.png" alt="Placed drone photos and symptomatic trees on the farm map" style="max-height: 100%" />
+              </figure>
+              <div style="flex: 1; padding-top: 30px">
+                <ul>
+                  <li>All 36 photos placed within 0.5 m, whatever the flight height.</li>
+                  <li>The oldest infections are uphill and the newest at the downhill front.</li>
+                  <li>A younger, separate outbreak in the north-west suggests a second introduction.</li>
+                  <li><strong>Next:</strong> remove infected trees plus a buffer, and improve drainage.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Try the apps ---------------------------------------------------------------- -->
+        <section class="dark">
+          <canvas class="snow"></canvas>
+          <h2 class="closing-title">Both apps are free to try</h2>
+          <div class="qr-row">
+            <div class="qr-card">
+              <img src="assets/qr/climepi.png" alt="QR code for the climepi app" />
+              <div class="name">climepi app</div>
+              <div class="url">idm-oxford.github.io/climate-epidemics</div>
+            </div>
+            <div class="qr-card">
+              <img src="assets/qr/wcmbot.png" alt="QR code for WCMBot" />
+              <div class="name">WCMBot</div>
+              <div class="url">huggingface.co/spaces/wcmbotanicals/wcmbot</div>
+              <div class="aside">We note some more recreational uses.</div>
+            </div>
+          </div>
+          <div class="merry"><svg class="holly"><use href="#holly" /></svg>Merry Christmas!</div>
+        </section>
+      </div>
+    </div>
+
+    <script src="vendor/reveal/reveal.js"></script>
+    <script>
+      const printing = /print-pdf/gi.test(window.location.search);
+      const sections = [...document.querySelectorAll(".reveal .slides > section")];
+
+      // The bill footer on every content slide, numbered "n / N" as beamer does.
+      const template = document.getElementById("footer-template");
+      sections.forEach((section, i) => {
+        if (section.classList.contains("dark")) return;
+        const footer = template.content.cloneNode(true);
+        footer.querySelector(".page-number").textContent = `${i + 1} / ${sections.length}`;
+        section.appendChild(footer);
+      });
+
+      // The PDF backup shows each video's poster frame instead.
+      if (printing) {
+        document.querySelectorAll("video[poster]").forEach((video) => {
+          const img = document.createElement("img");
+          img.src = video.getAttribute("poster");
+          img.className = video.className;
+          video.replaceWith(img);
+        });
+      }
+
+      // Click a demo to pause or resume it.
+      document.querySelectorAll("video.demo").forEach((video) => {
+        video.addEventListener("click", () => (video.paused ? video.play() : video.pause()));
+      });
+
+      // Gentle snowfall on the dark slides, animated only while one is showing.
+      function snow(canvas) {
+        const ctx = canvas.getContext("2d");
+        const flakes = Array.from({ length: 140 }, () => ({
+          x: Math.random(),
+          y: Math.random(),
+          r: 1.5 + Math.random() * 3.5,
+          v: 0.0006 + Math.random() * 0.0012,
+          drift: Math.random() * Math.PI * 2,
+        }));
+        let running = false;
+        function frame(t) {
+          if (!running) return;
+          const w = (canvas.width = canvas.clientWidth);
+          const h = (canvas.height = canvas.clientHeight);
+          ctx.clearRect(0, 0, w, h);
+          ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
+          for (const f of flakes) {
+            f.y += f.v;
+            if (f.y > 1.02) f.y = -0.02;
+            const x = (f.x + 0.01 * Math.sin(t / 1800 + f.drift)) * w;
+            ctx.beginPath();
+            ctx.arc(x, f.y * h, f.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          requestAnimationFrame(frame);
+        }
+        return {
+          start() {
+            if (!running) {
+              running = true;
+              requestAnimationFrame(frame);
+            }
+          },
+          stop() {
+            running = false;
+          },
+        };
+      }
+      const snows = new Map([...document.querySelectorAll("canvas.snow")].map((c) => [c.closest("section"), snow(c)]));
+      function updateSnow(current) {
+        snows.forEach((s, section) => (section === current && !printing ? s.start() : s.stop()));
+      }
+
+      Reveal.initialize({
+        width: 1920,
+        height: 1080,
+        margin: 0,
+        center: false,
+        controls: true,
+        controlsLayout: "edges",
+        progress: false,
+        slideNumber: false,
+        hash: true,
+        transition: "fade",
+        transitionSpeed: "fast",
+        backgroundTransition: "none",
+        autoPlayMedia: null,
+        pdfSeparateFragments: false,
+      }).then(() => updateSnow(Reveal.getCurrentSlide()));
+      Reveal.on("slidechanged", (event) => updateSnow(event.currentSlide));
+    </script>
+
+    <script>
+      {
+        const button = document.getElementById("fs");
+        const note = document.getElementById("fs-note");
+        let idle;
+        function wake() {
+          document.body.classList.add("pointer-active");
+          clearTimeout(idle);
+          idle = setTimeout(() => document.body.classList.remove("pointer-active"), 2500);
+        }
+        document.addEventListener("pointermove", wake);
+        wake();
+        let noteTimer;
+        function refused() {
+          note.textContent =
+            "Full screen isn't available in this view. Use your browser's full-screen mode " +
+            "instead (Ctrl+Cmd+F on a Mac, F11 on Windows).";
+          note.hidden = false;
+          clearTimeout(noteTimer);
+          noteTimer = setTimeout(() => (note.hidden = true), 8000);
+        }
+        const current = () => document.fullscreenElement || document.webkitFullscreenElement;
+        function sync() {
+          const label = current() ? "Exit full screen" : "Full screen";
+          button.setAttribute("aria-label", label);
+          button.title = `${label} (f)`;
+        }
+        document.addEventListener("fullscreenchange", sync);
+        document.addEventListener("webkitfullscreenchange", sync);
+        document.addEventListener("fullscreenerror", refused);
+        document.addEventListener("webkitfullscreenerror", refused);
+        button.addEventListener("click", async () => {
+          try {
+            if (current()) {
+              await (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+            } else {
+              const root = document.documentElement;
+              const request = root.requestFullscreen || root.webkitRequestFullscreen;
+              if (!request) throw new Error("full screen unsupported");
+              await request.call(root);
+            }
+          } catch {
+            refused();
+          }
+          button.blur(); // arrow keys and space go back to the slides
+        });
+      }
+    </script>
+  </body>
+</html>

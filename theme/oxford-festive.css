@@ -1,0 +1,340 @@
+/* Oxford "bill" beamer look for reveal.js (1920 x 1080), with light festive touches.
+ *
+ * Content slides: Oxford-blue frame title over a thin rule, the Oxford logo top right,
+ * and a footer with the Mathematical Institute logo, short title, date and slide
+ * number. The title and closing slides sit on the Oxford Mathematics background, with
+ * gentle snowfall. Text is left-aligned; figures are big and centred.
+ */
+
+:root {
+  --oxford-blue: #002147;
+  --ink: #1f2933;
+  --muted: #52606d;
+  --rule: #1f2933;
+  --holly-red: #be3737;
+  --holly-green: #20804c;
+  --pad-x: 64px;
+  --title-h: 118px;
+  --footer-h: 64px;
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.reveal-viewport {
+  background: #fff;
+}
+
+.reveal {
+  font-family: var(--font);
+  font-size: 42px;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal .slides section {
+  width: 1920px;
+  height: 1080px;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* --- Frame title -------------------------------------------------------------- */
+.reveal h2.frame-title {
+  position: absolute;
+  top: 0;
+  left: 40px;
+  right: 40px;
+  height: var(--title-h);
+  margin: 0;
+  padding: 34px 120px 0 24px;
+  box-sizing: border-box;
+  border-bottom: 1.5px solid var(--rule);
+  color: var(--oxford-blue);
+  font-family: var(--font);
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.reveal h2.frame-title::after {
+  content: "";
+  position: absolute;
+  right: 8px;
+  top: 12px;
+  width: 64px;
+  height: 93px;
+  background: url("../assets/logos/oxford-logo.png") center / contain no-repeat;
+}
+
+/* --- Body ------------------------------------------------------------------------ */
+.reveal .body {
+  position: absolute;
+  top: calc(var(--title-h) + 28px);
+  bottom: calc(var(--footer-h) + 22px);
+  left: var(--pad-x);
+  right: var(--pad-x);
+}
+
+.reveal .body.column {
+  display: flex;
+  flex-direction: column;
+}
+
+.reveal .row {
+  display: flex;
+  gap: 48px;
+  align-items: flex-start;
+  height: 100%;
+}
+
+.reveal .row.center {
+  align-items: center;
+}
+
+.reveal p {
+  margin: 0 0 0.6em;
+  line-height: 1.3;
+}
+
+.reveal ul {
+  display: block;
+  margin: 0;
+  padding-left: 1.1em;
+}
+
+.reveal ul li {
+  margin: 0 0 0.55em;
+  line-height: 1.3;
+}
+
+.reveal ul li::marker {
+  color: var(--oxford-blue);
+  font-size: 0.8em;
+}
+
+.reveal strong {
+  font-weight: 600;
+  color: var(--oxford-blue);
+}
+
+.reveal .small {
+  font-size: 34px;
+}
+
+.reveal .caption {
+  margin-top: 14px;
+  font-size: 30px;
+  line-height: 1.3;
+  color: var(--muted);
+  text-align: left;
+}
+
+.reveal figure {
+  margin: 0;
+}
+
+.reveal figure img,
+.reveal figure video {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* A figure that fills the body, leaving room for one caption line. */
+.reveal .fill {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.reveal .fill > img {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  object-fit: contain;
+}
+
+/* A demo video hugs its own 16:9 frame (no letterbox bars inside the border). */
+.reveal .fill > video {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.reveal video.demo {
+  border: 1px solid #c9d2dc;
+  border-radius: 6px;
+  box-shadow: 0 6px 24px rgba(0, 33, 71, 0.14);
+  background: #f4f6f8;
+}
+
+/* --- Footer ------------------------------------------------------------------- */
+.deck-footer {
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  bottom: 0;
+  height: var(--footer-h);
+  border-top: 1.5px solid var(--rule);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  font-family: var(--font);
+  font-size: 24px;
+  color: var(--oxford-blue);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.deck-footer .maths-logo {
+  height: 30px;
+  justify-self: start;
+  margin-left: 4px;
+}
+
+.deck-footer .short-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.deck-footer .right {
+  justify-self: end;
+  display: flex;
+  gap: 64px;
+  margin-right: 8px;
+}
+
+.holly {
+  width: 34px;
+  height: 26px;
+}
+
+/* --- Title and closing slides -------------------------------------------------------- */
+.reveal .slides section.dark {
+  background: url("../assets/logos/title-background.jpg") center / cover no-repeat;
+  color: #fff;
+}
+
+.reveal .title-block {
+  position: absolute;
+  left: 104px;
+  top: 300px;
+  width: 1300px;
+}
+
+.reveal .title-block h1 {
+  margin: 0 0 64px;
+  color: #fff;
+  font-family: var(--font);
+  font-size: 84px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.reveal .title-block .author {
+  font-variant: small-caps;
+  font-size: 44px;
+  margin-bottom: 10px;
+}
+
+.reveal .title-block .institute {
+  font-style: italic;
+  font-size: 34px;
+  line-height: 1.35;
+  margin-bottom: 26px;
+}
+
+.reveal .title-block .date {
+  font-size: 34px;
+}
+
+.snow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Closing slide: QR cards on the dark background. */
+.reveal .qr-row {
+  position: absolute;
+  left: 104px;
+  top: 290px;
+  display: flex;
+  gap: 90px;
+}
+
+.reveal .qr-card {
+  width: 640px;
+}
+
+.reveal .qr-card img {
+  width: 300px;
+  height: 300px;
+  display: block;
+  border-radius: 10px;
+  margin-bottom: 26px;
+}
+
+.reveal .qr-card .name {
+  font-size: 46px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.reveal .qr-card .url {
+  font-size: 26px;
+  opacity: 0.85;
+}
+
+.reveal .qr-card .aside {
+  margin-top: 18px;
+  font-size: 28px;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.reveal .closing-title {
+  position: absolute;
+  left: 104px;
+  top: 150px;
+  margin: 0;
+  color: #fff;
+  font-family: var(--font);
+  font-size: 72px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.reveal .merry {
+  position: absolute;
+  left: 104px;
+  bottom: 205px;
+  font-size: 56px;
+  font-weight: 500;
+}
+
+.reveal .merry .holly {
+  width: 52px;
+  height: 40px;
+  vertical-align: -4px;
+  margin-right: 14px;
+}
+
+/* --- Print (PDF backup): videos are swapped for their posters by index.html. --------- */
+.print-pdf .snow {
+  display: none;
+}
